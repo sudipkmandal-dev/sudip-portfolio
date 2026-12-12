@@ -240,6 +240,7 @@
             background: linear-gradient(180deg, #ffffff 0%, #58a6ff 100%);
             -webkit-background-clip: text;
             -webkit-text-fill-color: transparent;
+            background-clip: text;
         }
         
         .hero-name-outline { 
@@ -670,6 +671,7 @@
             font-size: 6rem; font-weight: 800; letter-spacing: -3px; margin-bottom: 20px;
             background: linear-gradient(180deg, #ffffff 0%, #94a3b8 100%);
             -webkit-background-clip: text; -webkit-text-fill-color: transparent; line-height: 1;
+            background-clip: text;
         }
         .cta-desc { color: var(--text-muted); font-size: 1.1rem; margin-bottom: 40px; }
         
