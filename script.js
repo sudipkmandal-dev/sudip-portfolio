@@ -5,7 +5,7 @@
             // Show for 2.5 seconds then hide
             setTimeout(() => {
                 preloader.classList.add('hidden');
-            }, 2500);
+            }, 3600);
         });
 
         // 1. Animated Greeting
