@@ -1646,8 +1646,8 @@ section {
   align-items: center;
   gap: clamp(5px, 1.4vw, 20px);
   width: 100%;
-  margin-top: -90px;      /* উপরের দিকে সরানো হলো */
-  margin-bottom: 55px;    /* নিচের লেখা থেকে একটু দূরে */
+  margin-top: -90px;      
+  margin-bottom: 55px;    
   font-family: "Inter", sans-serif;
   font-weight: 900;
   font-size: clamp(2.4rem, 9.5vw, 8rem);
@@ -1661,25 +1661,29 @@ section {
   display: inline-block;
   opacity: 0;
   transform: translateY(45px) scale(.85);
+  color: #ffffff; /* prothome white / colorless */
+  -webkit-text-fill-color: #ffffff;
   background: linear-gradient(180deg, #ffffff 0%, #58a6ff 100%);
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
   background-clip: text;
+  -webkit-background-clip: text;
   filter: blur(6px);
-  animation: letterRise .95s cubic-bezier(.22,1,.36,1) forwards;
+  animation: letterRise .95s cubic-bezier(.22,1,.36,1) forwards,
+             letterColorFill 1.2s ease forwards;
+  animation-delay: var(--d, 0s), calc(var(--d, 0s) + .95s);
 }
 
-/* একটার পর একটা ধীরে ধীরে ওঠার ডিলে */
-.pre-portfolio span:nth-child(1) { animation-delay: .20s; }
-.pre-portfolio span:nth-child(2) { animation-delay: .52s; }
-.pre-portfolio span:nth-child(3) { animation-delay: .84s; }
-.pre-portfolio span:nth-child(4) { animation-delay: 1.16s; }
-.pre-portfolio span:nth-child(5) { animation-delay: 1.48s; }
-.pre-portfolio span:nth-child(6) { animation-delay: 1.80s; }
-.pre-portfolio span:nth-child(7) { animation-delay: 2.12s; }
-.pre-portfolio span:nth-child(8) { animation-delay: 2.44s; }
-.pre-portfolio span:nth-child(9) { animation-delay: 2.76s; }
+/* Per-letter delay variable */
+.pre-portfolio span:nth-child(1) { --d: .20s; }
+.pre-portfolio span:nth-child(2) { --d: .52s; }
+.pre-portfolio span:nth-child(3) { --d: .84s; }
+.pre-portfolio span:nth-child(4) { --d: 1.16s; }
+.pre-portfolio span:nth-child(5) { --d: 1.48s; }
+.pre-portfolio span:nth-child(6) { --d: 1.80s; }
+.pre-portfolio span:nth-child(7) { --d: 2.12s; }
+.pre-portfolio span:nth-child(8) { --d: 2.44s; }
+.pre-portfolio span:nth-child(9) { --d: 2.76s; }
 
+/* Letter rises up first (white) */
 @keyframes letterRise {
   0% {
     opacity: 0;
@@ -1693,27 +1697,38 @@ section {
   }
 }
 
+/* Then color fills in (white -> gradient) */
+@keyframes letterColorFill {
+  0% {
+    color: #ffffff;
+    -webkit-text-fill-color: #ffffff;
+  }
+  100% {
+    color: transparent;
+    -webkit-text-fill-color: transparent;
+  }
+}
+
 /* ================= Preloader PORTFOLIO - Mobile Responsive ================= */
 @media (max-width: 768px) {
   .pre-portfolio {
-    font-size: clamp(2.6rem, 15vw, 5rem);   /* মোবাইলে আরও বড় */
+    font-size: clamp(2.6rem, 15vw, 5rem);   
     letter-spacing: 3px;
     gap: 6px;
-    margin-top: -150px;                      /* আরও উপরে */
+    margin-top: -150px;                      
     margin-bottom: 40px;
   }
 }
 
 @media (max-width: 480px) {
   .pre-portfolio {
-    font-size: clamp(2.2rem, 17vw, 4.2rem);  /* ছোট ফোনেও বড় দেখাবে */
+    font-size: clamp(2.2rem, 17vw, 4.2rem);  
     letter-spacing: 2px;
     gap: 4px;
-    margin-top: -180px;                      /* আরও উপরে */
+    margin-top: -180px;                   
     margin-bottom: 32px;
   }
 
-  /* মোবাইলে বাকি প্রিলোডার কন্টেন্ট একটু নিচে যাতে PORTFOLIO-র সাথে না মেশে */
   .pre-tag,
   .pre-name {
     margin-top: 10px;
