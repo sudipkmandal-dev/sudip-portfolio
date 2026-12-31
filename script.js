@@ -2,7 +2,7 @@
         // Preloader Logic
         window.addEventListener('load', () => {
             const preloader = document.getElementById('preloader');
-            // Show for 2.5 seconds then hide
+            // Show for 4.5 seconds then hide
             setTimeout(() => {
                 preloader.classList.add('hidden');
             }, 4600);
